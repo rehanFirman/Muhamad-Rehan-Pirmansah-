@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhamad Rehan Pirmansah | Portofolio</title>
+<meta name="description" content="Portofolio Muhamad Rehan Pirmansah — Quality Control & Admin Purchase Order, Karawang.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff;
+    --bg-soft:#f6f8fb;
+    --text:#0f172a;
+    --muted:#64748b;
+    --line:#e5e9f0;
+    --accent:#2563eb;
+    --accent-soft:#eaf1ff;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    color:var(--text);background:var(--bg);line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  .container{width:min(1040px,100% - 40px);margin-inline:auto}
+  section{padding:88px 0}
+  .alt{background:var(--bg-soft)}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.85);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:1.1rem}
+  .logo span{color:var(--accent)}
+  .menu{display:flex;gap:28px;font-size:.92rem;font-weight:500;color:var(--muted)}
+  .menu a{transition:color .2s}
+  .menu a:hover{color:var(--accent)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:22px;height:2px;background:var(--text);margin:5px 0;border-radius:2px;transition:.25s}
+
+  /* Hero */
+  .hero{padding:96px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--accent-soft);color:var(--accent);
+    padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:22px;
+  }
+  .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;letter-spacing:-.035em;font-weight:800;margin-bottom:18px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:540px;margin-bottom:32px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:12px;font-weight:600;font-size:.95rem;
+    border:1px solid transparent;transition:.2s;cursor:pointer;
+  }
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.22)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(37,99,235,.28)}
+  .btn-ghost{border-color:var(--line);background:#fff}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  .profile-card{
+    background:var(--bg-soft);border:1px solid var(--line);border-radius:24px;
+    padding:36px 28px;text-align:center;
+  }
+  .avatar{
+    width:128px;height:128px;border-radius:50%;margin:0 auto 20px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#dbe8ff,#f0f5ff);
+    border:4px solid #fff;box-shadow:0 8px 24px rgba(15,23,42,.08);
+    font-size:2.6rem;font-weight:800;color:var(--accent);letter-spacing:-.03em;
+  }
+  .profile-card h3{font-size:1.1rem}
+  .profile-card p{color:var(--muted);font-size:.9rem}
+  .facts{margin-top:22px;padding-top:20px;border-top:1px solid var(--line);display:grid;gap:10px;text-align:left;font-size:.9rem}
+  .facts li{display:flex;gap:10px;color:var(--muted)}
+  .facts b{color:var(--text);font-weight:600;min-width:74px}
+
+  /* Section titles */
+  .label{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+  h2{font-size:clamp(1.7rem,3.4vw,2.3rem);letter-spacing:-.03em;line-height:1.2;margin-bottom:14px}
+  .sub{color:var(--muted);max-width:620px;margin-bottom:44px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:start}
+  .about p{color:#334155;font-size:1.04rem}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .stat strong{display:block;font-size:1.7rem;letter-spacing:-.03em;color:var(--accent);line-height:1.2}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* Timeline */
+  .timeline{position:relative;display:grid;gap:22px}
+  .timeline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .item{position:relative;padding-left:40px}
+  .item::before{
+    content:"";position:absolute;left:0;top:26px;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--accent);
+  }
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 28px;transition:.25s;
+  }
+  .card:hover{box-shadow:0 12px 32px rgba(15,23,42,.07);transform:translateY(-2px)}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:6px 16px;margin-bottom:12px}
+  .card h3{font-size:1.1rem;letter-spacing:-.01em}
+  .role{color:var(--accent);font-weight:600;font-size:.92rem}
+  .date{font-size:.82rem;color:var(--muted);background:var(--bg-soft);padding:4px 12px;border-radius:999px;white-space:nowrap}
+  .tag{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:middle}
+  .card ul{display:grid;gap:7px;color:#475569;font-size:.95rem}
+  .card ul li{position:relative;padding-left:18px}
+  .card ul li::before{content:"";position:absolute;left:0;top:.7em;width:6px;height:6px;border-radius:50%;background:#b6c8ee}
+
+  /* Education / training */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .two .card p{color:#475569;font-size:.95rem}
+  .two .card p + p{margin-top:8px}
+  .badge{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px}
+
+  /* Skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .chip{
+    background:var(--bg-soft);border:1px solid var(--line);
+    padding:8px 16px;border-radius:999px;font-size:.88rem;font-weight:500;transition:.2s;
+  }
+  .chip:hover{border-color:var(--accent);color:var(--accent);background:#fff}
+  .skills .card h3{font-size:1.05rem}
+
+  /* Contact */
+  .contact-box{
+    background:var(--text);color:#fff;border-radius:28px;padding:56px 40px;text-align:center;
+  }
+  .contact-box h2{color:#fff}
+  .contact-box p{color:#cbd5e1;max-width:520px;margin:0 auto 30px}
+  .contact-box .btns{justify-content:center}
+  .contact-box .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+  .contact-box .btn-ghost:hover{border-color:#fff;color:#fff}
+  .contact-box .btn-primary{box-shadow:none}
+  .meta{margin-top:26px;font-size:.88rem;color:#94a3b8}
+
+  footer{padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  /* Responsive */
+  @media (max-width:820px){
+    section{padding:64px 0}
+    .hero{padding:56px 0 56px}
+    .hero-grid,.about-grid,.two,.skills{grid-template-columns:1fr}
+    .hero-grid{gap:40px}
+    .burger{display:block}
+    .menu{
+      position:absolute;top:64px;left:0;right:0;background:#fff;
+      flex-direction:column;gap:0;border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .3s ease;
+    }
+    .menu.open{max-height:360px}
+    .menu a{padding:14px 20px;border-top:1px solid var(--line)}
+    .contact-box{padding:44px 24px}
+    .card{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">Rehan<span>.</span></a>
+    <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="menu" id="menu">
+      <a href="#about">Tentang</a>
+      <a href="#experience">Pengalaman</a>
+      <a href="#education">Pendidikan</a>
+      <a href="#skills">Keahlian</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow"><i></i> Terbuka untuk peluang kerja</div>
+        <h1>Halo, saya <em>Muhamad Rehan Pirmansah</em></h1>
+        <p class="lead">Lulusan SMK Teknik Komputer dan Jaringan dengan pengalaman di bidang Quality Control dan administrasi Purchase Order. Teliti, disiplin, dan cepat beradaptasi.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#contact">Hubungi Saya</a>
+          <a class="btn btn-ghost" href="#experience">Lihat Pengalaman</a>
+        </div>
+      </div>
+      <aside class="profile-card reveal">
+        <div class="avatar">MR</div>
+        <h3>Muhamad Rehan Pirmansah</h3>
+        <p>Quality Control &amp; Admin PO</p>
+        <ul class="facts">
+          <li><b>Lokasi</b> Karawang, Jawa Barat</li>
+          <li><b>Pendidikan</b> SMK TKJ</li>
+          <li><b>Fokus</b> QC, Admin PO, Stok</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="alt" id="about">
+    <div class="container about-grid">
+      <div class="about reveal">
+        <div class="label">Tentang Saya</div>
+        <h2>Teliti, disiplin, dan berorientasi pada mutu</h2>
+        <p>Lulusan SMK Teknik Komputer dan Jaringan dengan pengalaman di bidang Quality Control dan administrasi Purchase Order (PO). Memiliki pengetahuan dasar Microsoft Office (Word, Excel) dan cepat beradaptasi dengan sistem kerja. Teliti, disiplin, dan memahami prosedur K3, 5S, serta kesadaran mutu.</p>
+      </div>
+      <div class="stats reveal">
+        <div class="stat"><strong>3</strong><span>Pengalaman kerja</span></div>
+        <div class="stat"><strong>89.33</strong><span>Nilai rata-rata SMK</span></div>
+        <div class="stat"><strong>K3 &amp; 5S</strong><span>Tersertifikasi SSK</span></div>
+        <div class="stat"><strong>ERP</strong><span>Sistem Prones</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="container">
+      <div class="label reveal">Pengalaman Kerja</div>
+      <h2 class="reveal">Perjalanan profesional</h2>
+      <p class="sub reveal">Pengalaman di bidang administrasi pengiriman, pergudangan, dan kontrol kualitas.</p>
+
+      <div class="timeline">
+        <div class="item reveal">
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>PT Indonesia Koito</h3>
+                <div class="role">Admin Purchase Order <span class="tag">Magang</span></div>
+              </div>
+              <span class="date">Juli – September 2026</span>
+            </div>
+            <ul>
+              <li>Mengelola dan merekap data pesanan harian dari customer.</li>
+              <li>Berkoordinasi dengan tim packing dan logistik untuk persiapan dan pengiriman barang.</li>
+              <li>Memantau serta memperbarui status pengiriman, termasuk reschedule dan recovery.</li>
+              <li>Membuat Surat Jalan, tanda terima, dan invoice pengiriman.</li>
+              <li>Memasukkan data ke performa pengiriman.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="item reveal">
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>Toko Sederhana</h3>
+                <div class="role">Tenaga Pendukung Stocker</div>
+              </div>
+              <span class="date">September – Desember 2025</span>
+            </div>
+            <ul>
+              <li>Menerima, mengecek, dan mengelola stok barang di gudang.</li>
+              <li>Melakukan restocking, menjaga kerapihan display, label harga, dan kebersihan toko.</li>
+              <li>Mengecek kualitas produk dan tanggal kedaluwarsa sebelum dipajang.</li>
+              <li>Membantu pelanggan menemukan produk dan memberikan informasi stok.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="item reveal">
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <h3>PT Mulia Industrindo Tbk</h3>
+                <div class="role">Quality Control</div>
+              </div>
+              <span class="date">Juni – September 2024</span>
+            </div>
+            <ul>
+              <li>Melakukan pengecekan detail terhadap barang agar sesuai standar (tidak cacat/rusak).</li>
+              <li>Membuat data laporan dan melaporkan hasil pemeriksaan dengan jelas dan akurat.</li>
+              <li>Memastikan target harian tercapai.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & TRAINING -->
+  <section class="alt" id="education">
+    <div class="container">
+      <div class="label reveal">Pendidikan &amp; Pelatihan</div>
+      <h2 class="reveal">Latar belakang belajar</h2>
+      <p class="sub reveal">Dasar teknis dari bangku SMK dan bekal praktis dari pelatihan kerja.</p>
+
+      <div class="two">
+        <div class="card reveal">
+          <div class="card-top">
+            <div>
+              <h3>SMK PGRI 3 Karawang</h3>
+              <div class="role">Teknik Komputer dan Jaringan</div>
+            </div>
+            <span class="date">2021 – 2024</span>
+          </div>
+          <p>Fokus pada Teknologi Layanan Jaringan, Administrasi Sistem Jaringan, dan Infrastruktur Jaringan.</p>
+          <span class="badge">Nilai rata-rata 89.33</span>
+        </div>
+
+        <div class="card reveal">
+          <div class="card-top">
+            <div>
+              <h3>Sekolah Siap Kerja</h3>
+              <div class="role">General Operator</div>
+            </div>
+            <span class="date">8 – 17 Juni 2026</span>
+          </div>
+          <p>K3, 5S, Kesadaran Mutu, Produktivitas Kerja, dan penggunaan Jangka Sorong/Kaliper.</p>
+          <span class="badge">Sertifikat: SSK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <div class="label reveal">Keahlian</div>
+      <h2 class="reveal">Hard skill &amp; soft skill</h2>
+      <p class="sub reveal">Kemampuan teknis dan sikap kerja yang saya bawa ke dalam tim.</p>
+
+      <div class="skills">
+        <div class="card reveal">
+          <h3>Hard Skill</h3>
+          <div class="chips">
+            <span class="chip">Pengecekan kualitas &amp; kondisi barang</span>
+            <span class="chip">Restocking &amp; penataan display</span>
+            <span class="chip">Administrasi Purchase Order</span>
+            <span class="chip">ERP / Prones</span>
+            <span class="chip">Pengelolaan dokumen</span>
+            <span class="chip">Microsoft Word &amp; Excel (dasar)</span>
+            <span class="chip">Web Developer (dasar)</span>
+          </div>
+        </div>
+        <div class="card reveal">
+          <h3>Soft Skill</h3>
+          <div class="chips">
+            <span class="chip">Teliti dan detail</span>
+            <span class="chip">Bekerja sesuai standar &amp; prosedur</span>
+            <span class="chip">Rapi dan konsisten</span>
+            <span class="chip">Cepat beradaptasi</span>
+            <span class="chip">Manajemen waktu</span>
+            <span class="chip">Bertanggung jawab</span>
+            <span class="chip">Mampu bekerja dalam tim</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="alt" id="contact">
+    <div class="container">
+      <div class="contact-box reveal">
+        <div class="label" style="color:#93b4f5">Kontak</div>
+        <h2>Mari bekerja sama</h2>
+        <p>Tertarik dengan profil saya atau ada peluang kerja? Jangan ragu untuk menghubungi saya.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="mailto:mrehanpirmansyah@gmail.com">Kirim Email</a>
+          <a class="btn btn-ghost" href="https://wa.me/6285770398763" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+        <div class="meta">+62 857-7039-8763 · mrehanpirmansyah@gmail.com · Karawang, Jawa Barat</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year">2026</span> Muhamad Rehan Pirmansah. Semua hak dilindungi.</div>
+</footer>
+
+<script>
+  // Mobile menu
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+  } else {
+    els.forEach(el => el.classList.add('in'));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
